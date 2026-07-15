@@ -213,7 +213,7 @@ tag:     v1.0.0-beta.1
 
    ```powershell
    pnpm install --frozen-lockfile
-   pnpm build
+   pnpm tauri build
    cd src-tauri
    cargo test
    cd ..
@@ -294,7 +294,7 @@ tag:     v1.0.0
 
    ```powershell
    pnpm install --frozen-lockfile
-   pnpm build
+   pnpm tauri build
    cd src-tauri
    cargo test
    cd ..

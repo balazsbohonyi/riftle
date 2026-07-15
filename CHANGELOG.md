@@ -1,5 +1,12 @@
 ## Unreleased — In development
 
+No changes yet.
+
+
+## 1.0.0 — 2026-07-16
+
+Riftle 1.0.0 is the stable release of the feature set introduced in `1.0.0-beta.1`. It also includes these improvements made after the beta:
+
 - **Multi-monitor support.** Launcher and Settings now appear on the primary monitor by default. Optionally show the launcher on the monitor where the mouse cursor is. Per-monitor DPI handling was tightened so the launcher sizes and positions correctly after display changes.
 - **Settings sidebar.** The Settings window was reorganized with a more user-friendly sidebar.
 - **Smoother launcher reveal.** Reduced the visible flash when showing the launcher, especially around monitor positioning and sizing updates.
@@ -7,7 +14,7 @@
 - **Refined visual polish.** The launcher, context menu, and settings window now have a calmer, more cohesive look with better contrast and depth.
 
 
-## 1.0.0-beta.1 - 2025-05-26
+## 1.0.0-beta.1 - 2026-05-26
 
 ### Launching apps
 
