@@ -134,7 +134,17 @@ Use this to verify the real release path without publishing anything.
    - `src-tauri/tauri.conf.json`
    - `src-tauri/Cargo.toml`
 
-3. Commit and push the temporary branch:
+3. Verify the prerelease bundle locally. `test.1` is not MSI-compatible, so build NSIS only:
+
+   ```powershell
+   pnpm install --frozen-lockfile
+   pnpm tauri build --bundles nsis
+   cd src-tauri
+   cargo test
+   cd ..
+   ```
+
+4. Commit and push the temporary branch:
 
    ```powershell
    git add package.json src-tauri/tauri.conf.json src-tauri/Cargo.toml
@@ -142,28 +152,28 @@ Use this to verify the real release path without publishing anything.
    git push -u origin codex/test-release-v0.0.0-test.1
    ```
 
-4. Create and push the test tag:
+5. Create and push the test tag:
 
    ```powershell
    git tag v0.0.0-test.1
    git push origin v0.0.0-test.1
    ```
 
-5. In GitHub, open **Actions** and wait for the `publish` workflow run for `v0.0.0-test.1` to complete.
+6. In GitHub, open **Actions** and wait for the `publish` workflow run for `v0.0.0-test.1` to complete.
 
-6. In GitHub, open **Releases** and inspect the draft release `Riftle v0.0.0-test.1`.
+7. In GitHub, open **Releases** and inspect the draft release `Riftle v0.0.0-test.1`.
 
-7. Verify that the NSIS installer asset and `Riftle-0.0.0-test.1-portable-windows-x64.zip` were uploaded. An MSI asset is not expected for prereleases. Do not publish the test release.
+8. Verify that the NSIS installer asset and `Riftle-0.0.0-test.1-portable-windows-x64.zip` were uploaded. An MSI asset is not expected for prereleases. Do not publish the test release.
 
-8. Download `Riftle-0.0.0-test.1-portable-windows-x64.zip`, extract it to a user-writable folder, run `riftle.exe`, and confirm that a sibling `data` folder is created.
+9. Download `Riftle-0.0.0-test.1-portable-windows-x64.zip`, extract it to a user-writable folder, run `riftle.exe`, and confirm that a sibling `data` folder is created.
 
-9. Clean up the GitHub draft release:
+10. Clean up the GitHub draft release:
 
    - Go to **Releases**.
    - Open the draft `Riftle v0.0.0-test.1`.
    - Delete the draft release.
 
-10. Clean up the test tag and branch locally and remotely:
+11. Clean up the test tag and branch locally and remotely:
 
    ```powershell
    git push origin --delete v0.0.0-test.1
@@ -213,7 +223,7 @@ tag:     v1.0.0-beta.1
 
    ```powershell
    pnpm install --frozen-lockfile
-   pnpm tauri build
+   pnpm tauri build --bundles nsis
    cd src-tauri
    cargo test
    cd ..
